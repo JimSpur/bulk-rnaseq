@@ -2,23 +2,23 @@
 
 <!-- Rewritten by /handoff at the end of each session. -->
 
-Last updated: YYYY-MM-DD, machine: <Studio | MacBook | PC>, commit: <short hash>
+Last updated: 2026-12-04, machine: Studio, commit: a6f2770 (plus uncommitted carry-over)
 
 ## Done
 
-- <item>
+- Repo created from `bio-project-template` v0.2. Brief, decisions and Himes benchmark notes carried over from `bulk-rnaseq-v01` (archived).
 
 ## In progress
 
-- <item, with the file or branch it lives in>
+- None.
 
 ## Blocked
 
-- <item and what it is waiting for>
+- None.
 
 ## Deviations from the brief
 
-- <what was done differently and why; also record it in decisions.md>
+- None.
 
 ## Results
 
@@ -34,4 +34,9 @@ Last updated: YYYY-MM-DD, machine: <Studio | MacBook | PC>, commit: <short hash>
 
 ## Next
 
-1. <the next concrete step>
+1. Rename the template image and project name: `bio-project-template` → `bulk-rnaseq` in `.github/workflows/ci.yml`, `workflow/nextflow.config`, `pixi.toml` and `containers/Dockerfile` (README "Create a new project" step 2). Plumbing: Claude drafts.
+2. Replace the template `README.md` with a project README. Docs: the user writes it.
+3. Choose the `nf-core/rnaseq` release and aligner route.
+4. Confirm primary-assembly rather than ALL-regions reference files.
+5. Confirm that the 8 runs match the `airway` samples.
+6. Write the GENCODE 50 download script, to cold storage on `ubuntu-pc`.

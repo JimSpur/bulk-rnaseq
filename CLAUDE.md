@@ -1,6 +1,6 @@
-# <Project name>
+# bulk-rnaseq
 
-**Goal:** <one or two sentences: the scientific question and the deliverable.>
+**Goal:** a reusable bulk RNA-seq pipeline from FASTQ through QC, EDA and differential expression to pathways, with a Quarto report. It is tested on the Himes et al. 2014 airway dataset (dexamethasone vs untreated, 4 donors) and checked against the published results. A new paired-end human or mouse dataset runs by changing `config/` only.
 
 Context for Claude Code. Keep this file under about 60 lines; details go in `docs/context/`.
 
@@ -38,12 +38,12 @@ The user is learning. Follow the `/tutor-mode` skill, which the user invokes whe
   - Never commit secrets, tokens, IP addresses, account names or machine paths (such as `/Users/<name>/`).
   - The GitHub handle and the repo URL may appear.
   - Refer to machines by SSH alias.
-- <project-specific conventions: e.g. scverse, nf-core pipeline and release, plotting style>
+- **Project:** `nf-core/rnaseq` for reads to counts (release and aligner to be decided; record them in `decisions.md`). DESeq2 and limma with donor in the model. Reference: GENCODE 50 on GRCh38. Report in Quarto.
 
 ## Running
 
 - **Install:** `pixi install --locked`.
-- **Build the image:** `docker build --platform linux/amd64 -t <image-tag> containers/`. Drop `--platform` on Linux and in CI.
+- **Build the image:** `docker build --platform linux/amd64 -t bio-project-template:dev containers/`. Drop `--platform` on Linux and in CI.
 - **Tests:** `pixi run test`, which runs Snakemake, then Nextflow with `-profile test,docker`.
 - **Real runs:**
   - Launch from a scratch folder outside the repo, with `-w`.
@@ -56,7 +56,6 @@ The user is learning. Follow the `/tutor-mode` skill, which the user invokes whe
   3. Run in `tmux`.
   4. Don't edit that clone.
   5. Before a Docker run on a Mac over SSH, check `orb status`.
-- <other project commands>
 
 ## Do not
 
