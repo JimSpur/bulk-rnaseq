@@ -1,6 +1,6 @@
 # Image for the template's Nextflow processes.
 # Build (amd64, also on Apple Silicon):
-#   docker build --platform linux/amd64 -t bio-project-template:dev containers/
+#   docker build --platform linux/amd64 -t bulk-rnaseq:dev containers/
 #
 # Base image pinned to a release tag. The release image built in CI is
 # pinned by digest (step 6); local builds use the tag.
@@ -8,7 +8,7 @@
 # bash (runs each task), ps (task metrics) and tr.
 FROM ubuntu:24.04
 
-LABEL org.opencontainers.image.title="bio-project-template" \
+LABEL org.opencontainers.image.title="bulk-rnaseq" \
       org.opencontainers.image.description="Base image for the bioinformatics project template's Nextflow processes" \
       org.opencontainers.image.licenses="MIT"
 

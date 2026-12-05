@@ -43,7 +43,7 @@ jobs:
 
       # The runner is amd64, so this builds the amd64 image natively.
       - name: Build the container image
-        run: docker build -t bio-project-template:dev containers/
+        run: docker build -t bulk-rnaseq:dev containers/
 
       # Snakemake hello-world, then Nextflow with -profile test,docker
       # using the image built above.

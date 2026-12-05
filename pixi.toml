@@ -1,6 +1,6 @@
 [workspace]
 channels = ['conda-forge', 'bioconda']
-name = "bio-project-template"
+name = "bulk-rnaseq"
 platforms = ['osx-arm64', 'linux-64']
 version = "0.2.0"
 # Minimum Pixi that may read and write this workspace's pixi.lock.
