@@ -23,10 +23,10 @@ The project asks two questions.
 ## Scope
 
 - In scope:
-  - Download scripts for the reference and the FASTQ, written in this phase, with a data manifest (accessions, URLs, sizes, MD5) and checksum verification.
+  - FASTQ download with `nf-core/fetchngs` from a list of accessions in `config/` (optional stage), and a reference download script written in this phase. Both keep a data manifest (accessions, URLs, sizes, MD5) and verify checksums. Changed 2026-12-05, see `decisions.md`.
   - `nf-core/rnaseq` with `-profile test`, then on the 8-sample subset (release and aligner route to be decided).
   - QC, including the ERCC spike-in check.
-  - Exploratory data analysis: library sizes, sample distances, PCA, donor and treatment effects, outliers. How EDA fits into a one-command pipeline is open.
+  - Exploratory data analysis: library sizes, sample distances, PCA, donor and treatment effects, outliers. EDA runs in the `targets` downstream pipeline.
   - Differential expression with DESeq2 and limma, with donor in the model.
   - Pathway and Gene Ontology analysis.
   - Comparison with the Himes published results (mapping statistics, DE genes, GO clusters) and with the `airway` counts.
@@ -41,12 +41,14 @@ The project asks two questions.
 
 ## Approach
 
-Not designed yet. Open choices, in the order they block work:
+Stages, chained by Pixi tasks (`decisions.md`, 2026-12-05): FASTQ download (`nf-core/fetchngs`, optional) and reference download (script) → `nf-core/rnaseq` → downstream R `targets` pipeline (EDA, DE, pathways, benchmarks) ending in the Quarto report.
+
+Open choices, in the order they block work:
 
 1. `nf-core/rnaseq` release and aligner route.
 2. Primary-assembly or ALL-regions reference files.
 3. The 8 runs checked against the `airway` sample table.
-4. Where EDA sits in the one-command pipeline.
+4. `nf-core/fetchngs` release, and how it handles the third unsuffixed FASTQ file.
 5. Whether to add ERCC sequences to the reference for QC.
 
 Steps. Mark each one **[user]** (logic, which the user writes) or **[Claude drafts]** (plumbing, which the user reviews):
