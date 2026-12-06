@@ -8,7 +8,7 @@ Context for Claude Code. Keep this file under about 60 lines; details go in `doc
 
 | File | Holds | Read |
 |---|---|---|
-| `docs/context/status.md` | Done, in progress, blocked, results (host, commit, path), hours, next | Every session start |
+| `docs/context/status.md` | Done, in progress, blocked, results (host, commit, path), next | Every session start |
 | `docs/context/brief.md` | Question, data, scope, approach and steps, success criteria, risks | Every session start |
 | `docs/context/decisions.md` | Dated decisions (newest first), plus learned tasks | When a task touches a past choice |
 | `docs/context/closeout.md` | Written when the project closes | At close |

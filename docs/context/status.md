@@ -33,14 +33,6 @@ Last updated: 2026-12-05, machine: Studio, commit: 568231d (plus uncommitted REA
 | Output | Host | Path | Produced by (command, commit) |
 |---|---|---|---|
 
-## Hours
-
-<!-- One row per session. Ask the user; never estimate. Write "unknown" if they do not know. -->
-
-| Date | Session hours | Cumulative | Notes |
-|---|---|---|---|
-| 2026-12-05 | 2.5 | 2.5 | Template rename, README draft, pipeline design decisions. |
-
 ## Next
 
 1. Finish the README sections listed under In progress, then commit the README and context files. Push `568231d` along with them.

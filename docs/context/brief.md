@@ -29,10 +29,10 @@ The project asks two questions.
   - Exploratory data analysis: library sizes, sample distances, PCA, donor and treatment effects, outliers. EDA runs in the `targets` downstream pipeline.
   - Differential expression with DESeq2 and limma, with donor in the model.
   - Pathway and Gene Ontology analysis.
-  - Comparison with the Himes published results (mapping statistics, DE genes, GO clusters) and with the `airway` counts.
+  - Comparison with the Himes published results (mapping statistics, DE genes, GO clusters) and with the `airway` counts. The comparison code is generic and switched on per dataset in `config/` (`benchmarks`, off by default). Changed 2026-12-06.
   - A Quarto report.
   - Generality: dataset-specific settings (samplesheet, sample metadata, design and contrasts, reference paths) in `config/`, with no accessions, sample names or paths in the code. A new paired-end human or mouse dataset must run by changing `config/` only.
-  - Containers with pinned images, CI on the test profile, and a tagged release.
+  - Containers with pinned images: the R stage runs in the amd64 project image for CI and release. CI tests every stage on small Himes-derived test data; the full Himes run is the check before each tagged release. Changed 2026-12-06.
 - Out of scope:
   - Controlled-access data.
   - The rest of GSE52778 beyond the dex vs untreated subset.
@@ -61,7 +61,7 @@ Steps. Mark each one **[user]** (logic, which the user writes) or **[Claude draf
 - A second paired-end human or mouse dataset could be run by changing `config/` only.
 - A Quarto report covers QC, EDA, DE and pathways, compares results with Himes et al. 2014 and the `airway` counts, and explains decisions, differences and limitations.
 - A data manifest with accessions and checksums, and download scripts that verify MD5s.
-- The pipeline runs on the test profile in CI, with pinned containers.
+- Every stage passes in CI on small test data, with pinned containers. The full Himes run, recorded in `status.md` with host and commit, is the check before each tagged release.
 - A README with question, data source and accessions, how to run, and a results summary.
 - A tagged release, a one-page write-up of method choices, and a short write-up for the portfolio site.
 
