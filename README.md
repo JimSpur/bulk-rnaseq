@@ -1,5 +1,4 @@
 # Bulk RNA-seq - WORK IN PROGRESS
-# CI badge goes here
 
 A reproducible pipeline for the bulk-rnaseq analysis using pixi, nextflow/nf-core and Docker/Apptainer.  
 
