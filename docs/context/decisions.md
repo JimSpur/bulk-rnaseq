@@ -8,6 +8,25 @@ Entries dated 2026-12-01 were made in the v0.1 repo (`bulk-rnaseq-v01`, archived
 
 None yet. Add a task here when the user says they can do it themselves.
 
+## 2026-12-08: Repo stays public during development
+
+- Decision: Keep the repo public while it is built, with a status line at the top of the README ("under early development"). Agreed by the user.
+- Why: The commit history shows how the work was done, which is part of the portfolio. GitHub Actions minutes are unlimited on public repos. The no-secrets and no-machine-paths rules apply whether the repo is public or private.
+- Alternatives rejected: private until the first release tag (hides the build history and limits CI minutes).
+
+## 2026-12-08: Pin nf-core/rnaseq 3.28.0
+
+- Decision: Run `nf-core/rnaseq` at release 3.28.0 (`-r 3.28.0`), the latest release (12 Nov 2026, checked on GitHub 2026-12-08). Agreed by the user.
+- Why: Pinning the release makes runs reproducible; the latest release has the current tool versions and fixes, and it keeps `star_salmon` as the default route.
+- Alternatives rejected: an older release (no reason to start behind); `dev` or unpinned (not reproducible).
+
+## 2026-12-08: nf-core/rnaseq aligner route is STAR + Salmon (`--aligner star_salmon`)
+
+- Decision: STAR aligns to the genome; Salmon quantifies from the STAR transcriptome BAM. Gene-level counts are imported into R with `tximport`. This is the pipeline default (`aligner = 'star_salmon'`, checked in the 3.28.0 `nextflow.config` on 2026-12-08). Agreed by the user.
+- Why: STAR's genome BAMs feed the alignment QC (mapping rates, RSeQC/Qualimap read distribution) needed to compare with Himes Tables S1 and S2. Salmon handles multi-mapping reads statistically and gives counts plus effective lengths for `tximport`, which DESeq2 and limma use. It is the nf-core recommended route, so it is the best tested.
+- Alternatives rejected: Salmon pseudo-alignment only (fast, but no BAM, so no mapping statistics for the Himes comparison); `star_rsem` (similar result, slower); HISAT2 (lower memory, but no quantification in this route).
+- Cost: the STAR GRCh38 index needs about 32 GB RAM to build (guide, not checked here). Build it on the Studio, never on the 16 GB laptop.
+
 ## 2026-12-06: CI tests every stage on small test data; the full run is the release check
 
 - Decision: Every stage is green in CI. `nf-core/fetchngs` is tested on its own: a check that the ENA API answers, then a fetchngs run on one tiny public run. `nf-core/rnaseq` and the R stage run on small Himes-derived test data (downsampled, or reads from a small region such as chr22 plus known dex-responsive loci) with a matching small reference, read through a samplesheet of URLs from a test-data repo or a cloud bucket (which one is open) and checked against MD5s. `nf-core/rnaseq` runs with this repo's own config and params on top of the test inputs, so CI tests the project's configuration. The full Himes run is not in CI: it runs on the Studio and is recorded in `status.md` (host, commit) before each tagged release. Made in a chat on 2026-12-06 and agreed by the user.

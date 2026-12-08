@@ -45,11 +45,10 @@ Stages, chained by Pixi tasks (`decisions.md`, 2026-12-05): FASTQ download (`nf-
 
 Open choices, in the order they block work:
 
-1. `nf-core/rnaseq` release and aligner route.
-2. Primary-assembly or ALL-regions reference files.
-3. The 8 runs checked against the `airway` sample table.
-4. `nf-core/fetchngs` release, and how it handles the third unsuffixed FASTQ file.
-5. Whether to add ERCC sequences to the reference for QC.
+1. Primary-assembly or ALL-regions reference files.
+2. The 8 runs checked against the `airway` sample table.
+3. `nf-core/fetchngs` release, and how it handles the third unsuffixed FASTQ file.
+4. Whether to add ERCC sequences to the reference for QC.
 
 Steps. Mark each one **[user]** (logic, which the user writes) or **[Claude drafts]** (plumbing, which the user reviews):
 

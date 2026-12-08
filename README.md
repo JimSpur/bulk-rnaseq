@@ -1,4 +1,6 @@
-# Bulk RNA-seq - WORK IN PROGRESS
+# Bulk RNA-seq
+
+## **Status:** under early development
 
 A reproducible pipeline for the bulk-rnaseq analysis using pixi, nextflow/nf-core and Docker/Apptainer.  
 
@@ -30,13 +32,13 @@ Clone the bulk-rnaseq repository then, from the repo root:
 2. Build the Docker image for Nextflow with `docker build --platform linux/amd64 -t bulk-rnaseq:dev containers/`
 3. Then run the built-in pipeline test:
 
-### pixi run test-pipeline
+### Pipeline test (under development)
 
-- The pipeline includes a built-in test that runs every stage of the pipeline from a single command using a tiny dataset.
-- Test the complete pipeline with ```pixi run test-pipeline``` run from the repo root to:
+- The pipeline will include a built-in test that runs every stage of the pipeline from a single command using a tiny dataset.
+- A single command of the form ```pixi run test-pipeline``` run from the repo root:
 
 	1. Run the nf-core/fetchngs pipeline using the bundled test.config to query the ENA api and download a tiny dataset with MD5 checksum.
-	2. Run the nf-core/rnaseq pipeline on a test.config. This will download a tiny subsample of the Himes et al dataset from a Zenoda URL and run it through the full pipeline.
+	2. Run the nf-core/rnaseq pipeline on a test.config. This will download a tiny subsample of the Himes et al dataset from a URL and run it through the full pipeline.
 	3. Run the downstream pipeline on the Salmon count data produced in step 2. 
 
 ## Repository structure
@@ -88,7 +90,7 @@ Clone the bulk-rnaseq repository then, from the repo root:
 - Cleaning work/ will delete cached images. To choose a custom cache directory add: `export NXF_APPTAINER_CACHEDIR=~/<cache-dir>/nxf-cache` to shell startup file.
 
 ## Data download
-- Optional: The pipeline uses [nf-core fetchngs](https://nf-co.re/fetchngs/1.12.0/) for downloading accessions via the ENA api if required.
+- Optional: The pipeline uses [nf-core fetchngs](https://nf-co.re/fetchngs/1.13.0/) for downloading accessions via the ENA api if required.
 
 ## Fastq to count data
 - Unmodified [nf-core/rnaseq](https://nf-co.re/rnaseq/3.28.0) pipeline: all settings through ```config/```
@@ -100,6 +102,7 @@ Clone the bulk-rnaseq repository then, from the repo root:
 ## Running the end to end pipeline
 - Single pixi tasks that calls ```datadownload``` -> ```nf-core/rnaseq``` -> ```downstream```
 - Tasks include error handling, halting on failed steps and resume from previous step.
+- Real pipeline runs should be launched from a scratch folder with work/ set using -w.
 
 ## Coding agent workflow notes
 - This project involved the use of an agentic workflow. 

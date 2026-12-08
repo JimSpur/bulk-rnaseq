@@ -38,7 +38,7 @@ The user is learning. Follow the `/tutor-mode` skill, which the user invokes whe
   - Never commit secrets, tokens, IP addresses, account names or machine paths (such as `/Users/<name>/`).
   - The GitHub handle and the repo URL may appear.
   - Refer to machines by SSH alias.
-- **Project:** `nf-core/rnaseq` for reads to counts (release and aligner to be decided; record them in `decisions.md`). DESeq2 and limma with donor in the model. Reference: GENCODE 50 on GRCh38. Report in Quarto.
+- **Project:** `nf-core/rnaseq` for reads to counts. DESeq2 and limma with donor in the model. Reference: GENCODE 50 on GRCh38. Report in Quarto.
 
 ## Running
 
