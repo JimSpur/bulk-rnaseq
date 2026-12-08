@@ -14,7 +14,6 @@ This mini study answers the following questions:
 	- Given the scope, a sensible minimum for the project was testing at least one other paired-end human or mouse dataset by changing only ```config/```
 
 ## Requirements
-
 - Requires pixi version `>=0.85.0`
 	- [pixi install docs](https://pixi.prefix.dev/latest/installation/)
 - For running amd64 docker images on Mac osx-arm64, use OrbStack for Rosetta emulation.
@@ -29,15 +28,16 @@ Clone the bulk-rnaseq repository then, from the repo root:
 
 1. Install required packages with `pixi install --locked`
 2. Build the Docker image for Nextflow with `docker build --platform linux/amd64 -t bulk-rnaseq:dev containers/`
-3. Then run nf-core/test:
+3. Then run the built-in pipeline test:
 
-### NF-Core/test
+### pixi run test-pipeline
 
-- Run the nf-core demo to ensure nextflow correctly pulls required images for pipeline workflows.
-- Do not launch nf-core runs from the repo root: Nextflow writes `work/` and `.nextflow*` into the folder it is launched from. Launch from a scratch folder and set `-w`.
-- Set output path: `--outdir`, working directory: `-w`, pipeline version: `-r`, point pixi to the project manifest: `-m`
-- Example launch command on mac: `pixi run -m ~/pathTo/repo nextflow run nf-core/demo -profile test,docker,emulate_amd64 --outdir ~/pathTo/results -w ~/pathTo/work -r 1.2.0`
-- Example launch command on Linux with Apptainer: `pixi run -m ~/pathTo/repo nextflow run nf-core/demo -profile test,apptainer --outdir ~/pathTo/results -w ~/pathTo/work -r 1.2.0`
+- The pipeline includes a built-in test that runs every stage of the pipeline from a single command using a tiny dataset.
+- Test the complete pipeline with ```pixi run test-pipeline``` run from the repo root to:
+
+	1. Run the nf-core/fetchngs pipeline using the bundled test.config to query the ENA api and download a tiny dataset with MD5 checksum.
+	2. Run the nf-core/rnaseq pipeline on a test.config. This will download a tiny subsample of the Himes et al dataset from a Zenoda URL and run it through the full pipeline.
+	3. Run the downstream pipeline on the Salmon count data produced in step 2. 
 
 ## Repository structure
 
@@ -88,18 +88,18 @@ Clone the bulk-rnaseq repository then, from the repo root:
 - Cleaning work/ will delete cached images. To choose a custom cache directory add: `export NXF_APPTAINER_CACHEDIR=~/<cache-dir>/nxf-cache` to shell startup file.
 
 ## Data download
-- WIP: Use [nf-core fetchngs](https://nf-co.re/fetchngs/1.12.0/) or a custom script?
+- Optional: The pipeline uses [nf-core fetchngs](https://nf-co.re/fetchngs/1.12.0/) for downloading accessions via the ENA api if required.
 
-## NF-core/rnaseq
-- Unmodified pipeline: all settings through ```config/```
+## Fastq to count data
+- Unmodified [nf-core/rnaseq](https://nf-co.re/rnaseq/3.28.0) pipeline: all settings through ```config/```
 
 ## Downstream analysis
 - DEA, EDA, pathway and Himes benchmark
-- Built around a custom {target} Quarto workflow
+- Built around a custom containerised R targets and Quarto workflow
 
 ## Running the end to end pipeline
 - Single pixi tasks that calls ```datadownload``` -> ```nf-core/rnaseq``` -> ```downstream```
-- Tasks include error handling, halting on failed steps and --resume
+- Tasks include error handling, halting on failed steps and resume from previous step.
 
 ## Coding agent workflow notes
 - This project involved the use of an agentic workflow. 
