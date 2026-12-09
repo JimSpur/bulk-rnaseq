@@ -1,5 +1,7 @@
-# The image build (context = repo root) needs only the Pixi manifest and lock.
+# The image build (context = repo root) needs only the Pixi manifest and lock,
+# plus vendor/ (pixi.lock records a hash of the vendored source).
 # Ignore everything else, especially .pixi/ (host environments), .git/ and data.
 *
 !pixi.toml
 !pixi.lock
+!vendor

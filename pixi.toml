@@ -6,6 +6,9 @@ version = "0.2.0"
 # Minimum Pixi that may read and write this workspace's pixi.lock.
 # Same version on the Studio, MacBook, PC and in CI.
 requires-pixi = ">=0.85.0"
+# Source packages (vendor/r-base64url). Preview: may change between Pixi
+# versions, which the Pixi pin above guards against.
+preview = ["pixi-build"]
 
 [tasks]
 # Hello-world checks. They need workflow/ and config/ files from steps 3 and 4.
@@ -27,12 +30,8 @@ snakemake = "9.27.*"
 python = "3.13.*"
 
 # The downstream R stage: targets pipeline, DE, pathways, Quarto report.
-# linux-64 only: it runs in the project image, on the Macs under Rosetta
-# (decisions.md, 2026-12-08). The osx-arm64 r-base64url build that targets
-# needs is broken on conda-forge.
-[feature.analysis]
-platforms = ["linux-64"]
-
+# Native on both platforms: linux-64 for the project image and CI, osx-arm64
+# for development on the Macs (decisions.md, 2026-12-09).
 [feature.analysis.dependencies]
 r-base = "4.5.*"
 # Bioconductor: counts import and DE models. The airway reference counts are a
@@ -45,6 +44,13 @@ r-targets = "1.12.*"
 r-tarchetypes = "*"
 r-quarto = "*"          # R interface that tarchetypes::tar_quarto() calls
 quarto = "1.11.*"       # the Quarto CLI itself
+
+# conda-forge's only R 4.5 osx-arm64 build of r-base64url (r45hbe92478_1008,
+# needed by r-targets) ships unbuilt source, so build it from the vendored
+# CRAN source instead. linux-64 keeps the conda-forge package. Drop this when
+# conda-forge publishes a working build.
+[feature.analysis.target.osx-arm64.dependencies]
+r-base64url = { path = "vendor/r-base64url" }
 
 [environments]
 # Host (Macs and the PC): the workflow launchers. Image and CI: the R stage.

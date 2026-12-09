@@ -1,0 +1,16 @@
+# Pixi package manifest for the vendored base64url 1.4 source (osx-arm64 only).
+# The rest of this folder is the unmodified CRAN source (base64url_1.4.tar.gz,
+# checked against its MD5 file). See vendor/README.md for why it is here.
+[package]
+name = "r-base64url"   # the conda name that r-targets depends on
+version = "1.4"        # same version as conda-forge's linux-64 build
+
+[package.build.backend]
+name = "pixi-build-r"  # runs R CMD INSTALL; sees src/ and adds C compilers
+version = "*"
+channels = ["conda-forge"]
+
+[package.host-dependencies]
+# Build against the same R minor as the workspace. Without this pin the
+# backend picked R 4.6 and the solve failed (spike, 2026-12-09).
+r-base = "4.5.*"
