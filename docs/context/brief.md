@@ -32,7 +32,7 @@ The project asks two questions.
   - Comparison with the Himes published results (mapping statistics, DE genes, GO clusters) and with the `airway` counts. The comparison code is generic and switched on per dataset in `config/` (`benchmarks`, off by default). Changed 2026-12-06.
   - A Quarto report.
   - Generality: dataset-specific settings (samplesheet, sample metadata, design and contrasts, reference paths) in `config/`, with no accessions, sample names or paths in the code. A new paired-end human or mouse dataset must run by changing `config/` only.
-  - Containers with pinned images: the R stage runs in the amd64 project image, for development (under Rosetta on the Macs), CI and release (changed 2026-12-08). CI tests every stage on small Himes-derived test data; the full Himes run is the check before each tagged release. Changed 2026-12-06.
+  - Containers with pinned images: the R stage runs in the amd64 project image for CI and release (changed 2026-12-08); interactive development runs in Positron on `ubuntu-pc` over Remote SSH, in the same linux-64 `analysis` environment (changed 2026-12-09). CI tests every stage on small Himes-derived test data; the full Himes run is the check before each tagged release. Changed 2026-12-06.
 - Out of scope:
   - Controlled-access data.
   - The rest of GSE52778 beyond the dex vs untreated subset.

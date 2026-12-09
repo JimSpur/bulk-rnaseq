@@ -54,7 +54,7 @@ The user is learning. Follow the `/tutor-mode` skill, which the user invokes whe
   1. Push here.
   2. `ssh <host> 'cd <repo> && git pull --ff-only'`.
   3. Run in `tmux`.
-  4. Don't edit that clone.
+  4. Don't edit a run clone. A development clone (such as the one used for Positron over Remote SSH) may be edited; commit and push from it, and pull before switching machines.
   5. Before a Docker run on a Mac over SSH, check `orb status`.
 
 ## Do not
