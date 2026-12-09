@@ -8,6 +8,18 @@ Entries dated 2026-12-01 were made in the v0.1 repo (`bulk-rnaseq-v01`, archived
 
 None yet. Add a task here when the user says they can do it themselves.
 
+## 2026-12-09: Interactive R in Positron runs on `ubuntu-pc` over Remote SSH
+
+- Decision: For interactive R work in Positron, use a clone of the repo on `ubuntu-pc` with the `analysis` Pixi environment installed natively (`pixi install --locked -e analysis`), and connect from the Mac with Positron's Remote SSH. The project image, CI and release are unchanged (linux-64 only). Agreed by the user.
+- Why: every route that keeps R on the Mac failed (checked 2026-12-09, Positron 2026.11.1):
+  - amd64 image as a Positron dev container under Rosetta (OrbStack): Positron found R 4.5.3, but its R kernel (ark 0.1.252) froze right after the handshake (no CPU time, empty kernel log, marked offline for a lost heartbeat). Plain `R` and `ark --version` worked in the same container. Probably Rosetta; not confirmed.
+  - Native osx-arm64: the only R 4.5 osx-arm64 build of `r-base64url` (needed by `targets`) is still the broken `r45hbe92478_1008`.
+  - A linux-aarch64 image: `pixi lock` fails because `r-secretbase` (needed by `targets` 1.12) has no linux-aarch64 build on conda-forge.
+- Cost: development happens in a second clone on another machine, which differs from the "don't edit that clone" rule for run clones.
+- Alternatives rejected: the amd64 image under QEMU instead of Rosetta (slow); waiting for conda-forge fixes.
+- To do: open an issue on the conda-forge `r-base64url` feedstock about the osx-arm64 build. When it is fixed, revisit native R on the Macs.
+- Cross-phase candidate: the hub conventions say Positron runs natively through Pixi, which is not true for R in this phase.
+
 ## 2026-12-08: airway counts are a benchmark file, not a Pixi package
 
 - Decision: Drop `bioconductor-airway` from the environment. Fetch the `airway` counts and sample table once, with a one-off script, into a small compressed benchmark file in the repo, with its source, version and MD5 recorded. The pipeline's benchmark inputs point to that file. Agreed by the user.

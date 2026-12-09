@@ -2,7 +2,7 @@
 
 <!-- Rewritten by /handoff at the end of each session. -->
 
-Last updated: 2026-12-09, machine: Studio, commit: dc38b5b (pushed by the user; `git fetch` could not be run from Claude's sandbox). CI result for `dc38b5b` not checked.
+Last updated: 2026-12-09, machine: Studio, commit: dc38b5b (pushed by the user; `git fetch` could not be run from Claude's sandbox). CI green for `dc38b5b` (user, 2026-12-09): first native linux-64 build of the image and `analysis` environment.
 
 ## Done
 
@@ -33,9 +33,8 @@ Last updated: 2026-12-09, machine: Studio, commit: dc38b5b (pushed by the user; 
 
 ## Next
 
-1. Check the CI run for `dc38b5b` on GitHub Actions: first native linux-64 build of the image and `analysis` environment.
-2. Write the one-off script that fetches the `airway` counts and sample table into a small compressed benchmark file (with source, version and MD5), and use it to check the 8 runs against the `airway` sample table.
-3. Write the GENCODE 50 primary-assembly reference download script, to cold storage on `ubuntu-pc`.
-4. Draft `config/rnaseq/` (params.yaml, params-test.yaml, nextflow.config without `process.container`) when setting up the nf-core/rnaseq run; same pattern for `config/fetchngs/` later.
-5. Decide whether to add ERCC sequences to the reference for QC (last open choice in `brief.md` after the `airway` check).
-6. Report cross-phase items to the hub `docs/progress.md`: Pixi tasks chain stages with R `targets` downstream; R stage container-only (updates the 2026-12-06 container-layout note in the hub `docs/notes.md`); repos public during development with a README status line.
+1. Write the one-off script that fetches the `airway` counts and sample table into a small compressed benchmark file (with source, version and MD5), and use it to check the 8 runs against the `airway` sample table.
+2. Write the GENCODE 50 primary-assembly reference download script, to cold storage on `ubuntu-pc`.
+3. Draft `config/rnaseq/` (params.yaml, params-test.yaml, nextflow.config without `process.container`) when setting up the nf-core/rnaseq run; same pattern for `config/fetchngs/` later.
+4. Decide whether to add ERCC sequences to the reference for QC (last open choice in `brief.md` after the `airway` check).
+5. Report cross-phase items to the hub `docs/progress.md`: Pixi tasks chain stages with R `targets` downstream; R stage container-only (updates the 2026-12-06 container-layout note in the hub `docs/notes.md`); repos public during development with a README status line.
