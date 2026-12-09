@@ -16,9 +16,9 @@ The project asks two questions.
 | Dataset | Source | Location (see config/) | Notes |
 |---|---|---|---|
 | Himes airway, dex vs untreated subset (8 runs: SRR1039508, 509, 512, 513, 516, 517, 520, 521) | Himes et al. 2014 (PMID 24926665, DOI 10.1371/journal.pone.0099625). GEO GSE52778, SRA SRP033351, BioProject PRJNA229998 | Path key to be set. Internal NVMe on `studio` during the phase, cold storage at close | 4 donors × 2 conditions (1 µM dex for 18 h, or vehicle). Illumina TruSeq, 75 bp paired-end, HiSeq 2000. About 25.0 GB FASTQ (Seqout, 2026-11-19). Public. Use only `_1`/`_2` files; SRR1039513, 516, 520 and 521 also list a third unsuffixed file (probably orphan reads). ERCC Mix 1 spike-ins: the paper says only three samples contained them, and the `ercc_mix` flag differs between samples; check in QC. Run list to be confirmed against the `airway` sample table. |
-| GENCODE Release 50, GRCh38.p14: genome FASTA, matching GTF, `gencode.v50.metadata.HGNC` | GENCODE (same gene set as Ensembl 116) | Path key to be set. Master copy in cold storage, NVMe copy for runs | UCSC-style names (`chr1`, ...). Primary assembly proposed over ALL-regions (to confirm). No ERCC sequences: whether to add them for QC is open. `SOURCE.md` and `md5sums.txt` alongside. Exact file names checked at download. |
+| GENCODE Release 50, GRCh38.p14: genome FASTA, matching GTF, `gencode.v50.metadata.HGNC` | GENCODE (same gene set as Ensembl 116) | Path key to be set. Master copy in cold storage, NVMe copy for runs | UCSC-style names (`chr1`, ...). Primary assembly (decided 2026-12-08, see `decisions.md`). No ERCC sequences: whether to add them for QC is open. `SOURCE.md` and `md5sums.txt` alongside. Exact file names checked at download. |
 | Himes et al. 2014 published results (benchmark) | Paper Table 1 and supporting Tables S1 to S4 (DOCX), PMC4057123 | `docs/notes/himes-2014-benchmarks.md` for methods and Table 1; supporting tables to be downloaded and converted (location to be set) | S1: read counts and mapping per sample. S2: mapped bases by annotation type. S3: the 316 DE genes (BH-adjusted p < 0.05). S4: DAVID functional annotation clusters. hg19 coordinates and older gene symbols: match on current symbols. Open access (CC BY). |
-| Bioconductor `airway` package counts | Bioconductor | Installed through the environment; no data file | Validation of the counting step: counts for what appear to be the same 8 runs. |
+| Bioconductor `airway` package counts (1.30.0) and sample table | Bioconductor | Fetched once into a small benchmark file in the repo, with source and MD5 (decided 2026-12-08) | Validation of the counting step: counts for what appear to be the same 8 runs. |
 
 ## Scope
 
@@ -32,7 +32,7 @@ The project asks two questions.
   - Comparison with the Himes published results (mapping statistics, DE genes, GO clusters) and with the `airway` counts. The comparison code is generic and switched on per dataset in `config/` (`benchmarks`, off by default). Changed 2026-12-06.
   - A Quarto report.
   - Generality: dataset-specific settings (samplesheet, sample metadata, design and contrasts, reference paths) in `config/`, with no accessions, sample names or paths in the code. A new paired-end human or mouse dataset must run by changing `config/` only.
-  - Containers with pinned images: the R stage runs in the amd64 project image for CI and release. CI tests every stage on small Himes-derived test data; the full Himes run is the check before each tagged release. Changed 2026-12-06.
+  - Containers with pinned images: the R stage runs in the amd64 project image, for development (under Rosetta on the Macs), CI and release (changed 2026-12-08). CI tests every stage on small Himes-derived test data; the full Himes run is the check before each tagged release. Changed 2026-12-06.
 - Out of scope:
   - Controlled-access data.
   - The rest of GSE52778 beyond the dex vs untreated subset.
@@ -45,10 +45,8 @@ Stages, chained by Pixi tasks (`decisions.md`, 2026-12-05): FASTQ download (`nf-
 
 Open choices, in the order they block work:
 
-1. Primary-assembly or ALL-regions reference files.
-2. The 8 runs checked against the `airway` sample table.
-3. `nf-core/fetchngs` release, and how it handles the third unsuffixed FASTQ file.
-4. Whether to add ERCC sequences to the reference for QC.
+1. The 8 runs checked against the `airway` sample table.
+2. Whether to add ERCC sequences to the reference for QC.
 
 Steps. Mark each one **[user]** (logic, which the user writes) or **[Claude drafts]** (plumbing, which the user reviews):
 

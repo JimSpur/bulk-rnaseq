@@ -8,6 +8,33 @@ Entries dated 2026-12-01 were made in the v0.1 repo (`bulk-rnaseq-v01`, archived
 
 None yet. Add a task here when the user says they can do it themselves.
 
+## 2026-12-08: airway counts are a benchmark file, not a Pixi package
+
+- Decision: Drop `bioconductor-airway` from the environment. Fetch the `airway` counts and sample table once, with a one-off script, into a small compressed benchmark file in the repo, with its source, version and MD5 recorded. The pipeline's benchmark inputs point to that file. Agreed by the user.
+- Why: Bioconda data packages download their data in a post-link script, which Pixi skips unless `run-post-link-scripts` is enabled (a security setting, and needed again in CI and the image). The counts are expected to be small (8 samples, about 60,000 genes, likely about 1 MB compressed; to be checked when fetched).
+- Alternatives rejected: enabling post-link scripts for the workspace, CI and image.
+
+## 2026-12-08: The R stage runs only in the amd64 project image, on the Macs too
+
+- Decision: The `analysis` Pixi feature (R, Bioconductor, `targets`, Quarto) is linux-64 only and installs only in the `analysis` environment, used by the project image and CI. On the Macs the R stage runs in that image under Rosetta (OrbStack). The host `default` environment has only the `orchestration` feature (Nextflow, Snakemake, Python). This replaces the 2026-12-06 order "native osx-arm64 first, then container, then compare". Agreed by the user.
+- Why: conda-forge's only osx-arm64 build of `r-base64url` 1.4 for R 4.5 (`r45hbe92478_1008`), a dependency of `targets`, ships unbuilt source (no `Meta/` or `libs/`), so `targets` won't load natively (checked 2026-12-08). Waiting for a fixed build could take long. Running in the image also removes the native-vs-container comparison step. R is pinned to 4.5 because `r-quarto` has no R 4.6 build yet.
+- Cost: R work on the Macs is slower under Rosetta than native.
+- Alternatives rejected: installing base64url from the CRAN archive with a macOS-only Pixi task (unlocked workaround); waiting for a feedstock fix; R 4.4 (older Bioconductor).
+- Cross-phase candidate: the 2026-12-06 container-layout note in the hub `docs/notes.md` assumed native-first development; it should now say the R stage is container-only.
+
+## 2026-12-08: GENCODE 50 primary-assembly reference files
+
+- Decision: Use the GENCODE 50 primary-assembly genome FASTA (`GRCh38.primary_assembly.genome.fa`) with its matching primary-assembly GTF, not the ALL-regions (CHR plus patches, haplotypes and scaffolds) files. Exact file names to be checked at download. Agreed by the user.
+- Why: The ALL-regions files add alternative haplotypes and patches that largely duplicate primary-chromosome sequence. Reads from those regions become multi-mappers: STAR can't place them uniquely, and Salmon splits them across copies, which lowers counts for the affected genes. GENCODE and nf-core recommend the primary assembly for alignment.
+- Alternatives rejected: ALL regions (inflated multi-mapping without an alt-aware aligner); the CHR-only files (drop unplaced scaffolds that some reads genuinely come from).
+
+## 2026-12-08: Pin nf-core/fetchngs 1.13.0
+
+- Decision: Download FASTQ with `nf-core/fetchngs` 1.13.0 (`-r 1.13.0`), the latest release (15 Sep 2026, checked on GitHub 2026-12-08). Agreed by the user.
+- Why: A pinned release makes the download stage reproducible.
+- Alternatives rejected: unpinned or `dev`.
+- Third unsuffixed FASTQ file: `bin/sra_runinfo_to_ftp.py` (line 70) keeps the last two entries of ENA `fastq_ftp`, then asserts they end in `_1`/`_2`. For all four affected runs (SRR1039513, 516, 520, 521) ENA lists the unsuffixed file first (ENA `filereport` queries, 2026-12-08, by the user and confirmed by Claude for SRP033351), so it is dropped and each run downloads as paired. The other four runs in the subset list only `_1` and `_2`. If ENA ever listed the unsuffixed file last, the asserts would stop the run rather than mis-download it.
+
 ## 2026-12-08: Repo stays public during development
 
 - Decision: Keep the repo public while it is built, with a status line at the top of the README ("under early development"). Agreed by the user.

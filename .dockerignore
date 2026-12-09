@@ -1,0 +1,5 @@
+# The image build (context = repo root) needs only the Pixi manifest and lock.
+# Ignore everything else, especially .pixi/ (host environments), .git/ and data.
+*
+!pixi.toml
+!pixi.lock

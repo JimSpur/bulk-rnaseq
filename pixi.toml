@@ -13,7 +13,11 @@ test-snakemake = "snakemake --snakefile workflow/Snakefile --configfile config/c
 test-nextflow = "nextflow run workflow/main.nf -profile test,docker"
 test = { depends-on = ["test-snakemake", "test-nextflow"] }
 
-[dependencies]
+# No top-level [dependencies]: every package belongs to a feature, so the
+# project image can install the analysis tools without Nextflow and Java.
+
+# Host-only tools that launch and test the workflows.
+[feature.orchestration.dependencies]
 # Exact builds are fixed in pixi.lock; these ranges say which updates are allowed.
 nextflow = "26.10.*"
 # Full Snakemake (adds reports, PEP and pandas support) rather than snakemake-minimal.
@@ -21,3 +25,28 @@ snakemake = "9.27.*"
 # Same Python minor on every platform; without a pin linux-64 resolved 3.13
 # and osx-arm64 3.14.
 python = "3.13.*"
+
+# The downstream R stage: targets pipeline, DE, pathways, Quarto report.
+# linux-64 only: it runs in the project image, on the Macs under Rosetta
+# (decisions.md, 2026-12-08). The osx-arm64 r-base64url build that targets
+# needs is broken on conda-forge.
+[feature.analysis]
+platforms = ["linux-64"]
+
+[feature.analysis.dependencies]
+r-base = "4.5.*"
+# Bioconductor: counts import and DE models. The airway reference counts are a
+# benchmark file, not a package (decisions.md, 2026-12-08).
+bioconductor-tximport = "*"
+bioconductor-deseq2 = "1.50.*"
+bioconductor-limma = "*"
+# Pipeline and report.
+r-targets = "1.12.*"
+r-tarchetypes = "*"
+r-quarto = "*"          # R interface that tarchetypes::tar_quarto() calls
+quarto = "1.11.*"       # the Quarto CLI itself
+
+[environments]
+# Host (Macs and the PC): the workflow launchers. Image and CI: the R stage.
+default = { features = ["orchestration"] }
+analysis = { features = ["analysis"] }

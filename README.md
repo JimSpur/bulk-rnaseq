@@ -29,7 +29,7 @@ This mini study answers the following questions:
 Clone the bulk-rnaseq repository then, from the repo root:  
 
 1. Install required packages with `pixi install --locked`
-2. Build the Docker image for Nextflow with `docker build --platform linux/amd64 -t bulk-rnaseq:dev containers/`
+2. Build the pipeline Docker image with `docker build --platform linux/amd64 -f containers/Dockerfile -t bulk-rnaseq:dev .`
 3. Then run the built-in pipeline test:
 
 ### Pipeline test (under development)

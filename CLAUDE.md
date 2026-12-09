@@ -43,7 +43,7 @@ The user is learning. Follow the `/tutor-mode` skill, which the user invokes whe
 ## Running
 
 - **Install:** `pixi install --locked`.
-- **Build the image:** `docker build --platform linux/amd64 -t bulk-rnaseq:dev containers/`. Drop `--platform` on Linux and in CI.
+- **Build the image:** `docker build --platform linux/amd64 -f containers/Dockerfile -t bulk-rnaseq:dev .` from the repo root. Drop `--platform` on Linux and in CI.
 - **Tests:** `pixi run test`, which runs Snakemake, then Nextflow with `-profile test,docker`.
 - **Real runs:**
   - Launch from a scratch folder outside the repo, with `-w`.
