@@ -8,6 +8,14 @@ Entries dated 2026-12-01 were made in the v0.1 repo (`bulk-rnaseq-v01`, archived
 
 None yet. Add a task here when the user says they can do it themselves.
 
+## 2026-12-09: Development runs of nf-core/rnaseq on the Studio use the arm64 profile
+
+- Decision: On the Studio, development runs of `nf-core/rnaseq` 3.28.0 use `-profile docker,arm64`, which runs native ARM containers (Seqera Wave community images) for every step of the `star_salmon` route, with no Rosetta. CI and the release run stay amd64. The full Himes run gets its own arm64-versus-amd64 comparison before arm64 results are trusted for it. Agreed by the user.
+- Why: on the pipeline's `test` profile (Studio, 2026-12-09), `star_salmon/salmon.merged.gene_counts.tsv` was identical between `-profile test,docker,arm64` and `-profile test,docker,emulate_amd64` (empty `diff`), and STAR_ALIGN was 20 to 30% faster per sample on arm64 (for example 53.7 s against 1 min 7 s for WT_REP1). Running natively avoids Rosetta failures like the frozen Positron R kernel. The user's rule: prefer native, then OrbStack amd64.
+- Caveats: nf-core calls the arm64 profile experimental and only tested by hand (3.28.0 usage docs). The test data is tiny yeast data, so the timings are mostly startup cost. ARM containers still run inside OrbStack's virtual machine, so its memory limit applies: STAR needs about 38 GB for a human genome (nf-core docs), so OrbStack on the Studio needs about 48 GB.
+- Alternatives rejected: amd64 containers under Rosetta for development (slower, and Rosetta can fail); QEMU (slow).
+- Cross-phase candidate: prefer native arm64 (for example nf-core's `arm64` profile) for development on the Macs, then OrbStack amd64 under Rosetta; never QEMU.
+
 ## 2026-12-09: Interactive R in Positron runs on `ubuntu-pc` over Remote SSH
 
 - Decision: For interactive R work in Positron, use a clone of the repo on `ubuntu-pc` with the `analysis` Pixi environment installed natively (`pixi install --locked -e analysis`), and connect from the Mac with Positron's Remote SSH. The project image, CI and release are unchanged (linux-64 only). Agreed by the user.
