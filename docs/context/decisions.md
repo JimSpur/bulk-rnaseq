@@ -8,6 +8,43 @@ Entries dated 2026-12-01 were made in the v0.1 repo (`bulk-rnaseq-v01`, archived
 
 None yet. Add a task here when the user says they can do it themselves.
 
+## 2026-12-10: Benchmark file formats
+
+- Decision: Tab-separated text without quotes or row names, IDs as a named first column (`geneID`, `runID`): counts gzipped (`gse_counts.tsv.gz`), sample table plain. Provenance in `gse_metadata.tsv` as `key`/`value` rows, with every value taken from the object or the script's variables, not typed in. Provenance fields: GENCODE source, release, genome; Salmon and tximeta versions; index SHA-256; count type; source URL; `airway` and Bioconductor versions; tarball MD5; fetch date. Counts keep versioned gene IDs; versions are stripped when matching (see below). Chosen by the user.
+- Why: readable by eye, by R and by other tools; gzip keeps counts at about 0.8 MB. Named ID columns avoid the one-column-short header that `write.table()` writes with row names.
+- Alternatives rejected: `.rds` (R only, unreadable on GitHub); CSV (no advantage); the whole `metadata(gse)` (large, mostly per-sample Salmon internals, recoverable from the tarball via URL and MD5).
+
+## 2026-12-10: Benchmark files committed under `benchmarks/`
+
+- Decision: The `gse` counts, sample table and provenance file are committed under `benchmarks/airway/` (counts as gzipped text, about 0.8 MB at 3 decimals, measured 2026-12-10). The Himes 2014 supporting tables can go in `benchmarks/himes2014/`. Each folder gets a README with source, attribution and license: `airway` 1.30.0 `DESCRIPTION` says `License: LGPL` (no version), author Michael Love; the Himes paper is CC BY. The top-level README notes that `benchmarks/` holds third-party data under its own licenses, not the repo's MIT license. Chosen by the user.
+- Why: CI and every run use the same fixed numbers with no run-time dependency on Bioconductor; a benchmark is a small test fixture, not input data, so it stays out of the ignored `data/`.
+- Alternatives rejected: fetching at run time (24 MB per run and in CI, fails if Bioconductor is down, would reverse the 2026-12-08 decision); un-ignoring a subfolder of `data/` (blurs the never-commit rule).
+
+## 2026-12-10: Check the tarball MD5 against Bioconductor's `PACKAGES` index
+
+- Decision: The benchmark script downloads `PACKAGES` from the same Bioconductor 3.22 `contrib/` folder into `tempdir()`, reads `Package`, `Version` and `MD5sum` with `read.dcf()`, and stops before `untar()` if the `airway` version or MD5 differs from `airway_version` and `tools::md5sum(tarball_path)`. The MD5 is stored in a variable before `untar()` and written to the provenance file from there. The script also stops if `airway` is missing from the index. Written by the user; all checks written and run 2026-12-10.
+- Why: the published MD5 shows the download is complete and is the released file; recording it pins the source of the counts.
+- Alternatives rejected: reading `PACKAGES` straight from a `url()` connection (no saved copy); the `curl` package (nothing here needs it); comparing the hashes by eye.
+
+## 2026-12-10: Benchmark against `gse`, matched on unversioned gene IDs
+
+- Decision: The benchmark uses the `gse` object from `airway` 1.30.0 (Salmon 0.14.1, GENCODE 29, GRCh38, tximeta; confirmed from `metadata(gse)`). Genes are matched to the pipeline's GENCODE 50 output on Ensembl gene IDs with the version suffix removed. Chosen by the user.
+- Why: `gse` is newer and closer to `star_salmon` (Salmon, GRCh38, GENCODE) than the `airway` object. Checked 2026-12-10: `gse` has no `_PAR_Y` rows, and stripping versions gives no duplicate IDs. Genes added, retired or merged between GENCODE 29 and 50 will not match; count them when comparing.
+- Alternatives rejected: the `airway` object (integer counts, older aligner and annotation, provenance not checked).
+
+## 2026-12-09: `airway` 1.30.0 from the Bioconductor 3.22 URL
+
+- Decision: The benchmark script fetches `airway` 1.30.0 from `https://bioconductor.org/packages/3.22/data/experiment/src/contrib/airway_1.30.0.tar.gz` (URL checked: HTTP 200 on 2026-12-09) and loads the `.rda` files from the untarred source without installing the package. Version and Bioconductor release are set in variables, and the tarball MD5 is recorded with the output.
+- Why: Bioconductor 3.22 matches the environment (R 4.5, DESeq2 1.50), so the stored `SummarizedExperiment` objects load with the classes they were saved with. A versioned URL keeps fetching the same file; the `/release/` URL changes at each Bioconductor release.
+- Alternatives rejected: `airway` 1.34.0 (Bioconductor 3.24, current; newer than the environment); the `/release/` URL.
+
+## 2026-12-09: Script folders
+
+- Decision: One-off scripts the user runs by hand go in `scripts/` (first: `scripts/fetch_airway_benchmark.R`). Functions the `targets` pipeline calls go in `R/`. Scripts called by a workflow rule, process or Pixi task go in `workflow/scripts/`. The GENCODE reference download script is a pipeline stage, not a one-off. Proposed by Claude; the user put the `airway` script in `scripts/`.
+- Why: Split by who runs the script. `_targets.R` sources `R/` by default, and Snakemake's docs recommend `workflow/scripts/`.
+- Alternatives rejected: `src/`, which usually means an importable package.
+- Cross-phase candidate: the hub `conventions.md` layout lists no script folders.
+
 ## 2026-12-09: Native osx-arm64 R stage via a source-built `r-base64url`
 
 - Decision: Bring the `analysis` environment back to osx-arm64, so the R stage and Positron run natively on the Macs through Pixi. Build `r-base64url` 1.4 for osx-arm64 only from its CRAN source with Pixi's preview `pixi-build-r` backend, as a path source dependency; every other package comes from conda-forge and bioconda as before. linux-64 (CI, the project image, release) keeps conda-forge's `r-base64url`. When this is in the repo, it replaces the `ubuntu-pc` Remote SSH route below for day-to-day work, and the 2026-12-06 "native, container, compare, CI" order returns: native osx-arm64 results are compared with the amd64 image within tolerance. Proposed by the user; brought into the repo on 2026-12-09 (user said "apply").
