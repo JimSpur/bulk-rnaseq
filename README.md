@@ -47,25 +47,17 @@ Clone the bulk-rnaseq repository then, from the repo root:
 
 ```text
 .
-├── .claude
-│   └── commands
-│       └── handoff.md
 ├── .editorconfig
 ├── .gitattributes
 ├── .github
 │   └── workflows
 │       └── ci.yml
 ├── .gitignore
-├── CLAUDE.md
 ├── config
 │   └── config.yaml
 ├── containers
 │   └── Dockerfile
 ├── docs
-│   ├── context
-│   │   ├── brief.md
-│   │   ├── decisions.md
-│   │   └── status.md
 │   └── notes
 │       └── himes-2014-benchmarks.md
 ├── LICENSE
@@ -104,12 +96,7 @@ Clone the bulk-rnaseq repository then, from the repo root:
 - Tasks include error handling, halting on failed steps and resume from previous step.
 - Real pipeline runs should be launched from a scratch folder with work/ set using -w.
 
-## Coding agent workflow notes
-- This project involved the use of an agentic workflow. 
-- Standing instructions, context and knowledge are stored in concisely written markdown documents.
-- docs/context contains these agent files. CLAUDE.md contains the necessary agent instructions for using and managing them.
-- Run /handoff at the end to write current context to docs.
-
 ## License
 
 Distributed under the MIT license. See [LICENSE](LICENSE) for more information.
+`/benchmarks` and `vendor/` hold third party files under their own licenses, not MIT.

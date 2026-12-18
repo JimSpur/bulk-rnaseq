@@ -31,11 +31,11 @@ python = "3.13.*"
 
 # The downstream R stage: targets pipeline, DE, pathways, Quarto report.
 # Native on both platforms: linux-64 for the project image and CI, osx-arm64
-# for development on the Macs (decisions.md, 2026-12-09).
+# for development on the Macs.
 [feature.analysis.dependencies]
 r-base = "4.5.*"
 # Bioconductor: counts import and DE models. The airway reference counts are a
-# benchmark file, not a package (decisions.md, 2026-12-08).
+# benchmark file, not a package.
 bioconductor-tximport = "*"
 bioconductor-deseq2 = "1.50.*"
 bioconductor-limma = "*"
@@ -46,7 +46,7 @@ r-quarto = "*"          # R interface that tarchetypes::tar_quarto() calls
 quarto = "1.11.*"       # the Quarto CLI itself
 
 # conda-forge's only R 4.5 osx-arm64 build of r-base64url (r45hbe92478_1008,
-# needed by r-targets) ships unbuilt source, so build it from the vendored
+# needed by r-targets) ships unbuilt source, so build it from the pinned
 # CRAN source instead. linux-64 keeps the conda-forge package. Drop this when
 # conda-forge publishes a working build.
 [feature.analysis.target.osx-arm64.dependencies]

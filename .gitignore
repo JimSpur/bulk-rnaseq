@@ -37,4 +37,8 @@ __pycache__/
 
 # --- Secrets and machine-specific settings ---
 .env
-.claude/settings.local.json
+
+# --- Private Claude Code context ---
+CLAUDE.md
+.claude/
+docs/agent

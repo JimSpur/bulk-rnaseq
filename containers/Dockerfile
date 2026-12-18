@@ -13,7 +13,7 @@ FROM ghcr.io/prefix-dev/pixi:0.85.0-noble AS build
 
 WORKDIR /app
 COPY pixi.toml pixi.lock ./
-# The vendored r-base64url source (osx-arm64 only). linux-64 doesn't build it,
+# The pinned r-base64url source (osx-arm64 only). linux-64 doesn't build it,
 # but pixi.lock records a hash of the folder, so --locked needs it present.
 COPY vendor/ vendor/
 
