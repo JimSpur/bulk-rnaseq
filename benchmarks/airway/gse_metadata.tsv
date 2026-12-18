@@ -1,0 +1,13 @@
+key	value
+source	GENCODE
+release	29
+genome	GRCh38
+quant	0.14.1
+tximetaVersion	1.3.36
+indexSHA	40849ed828ea7d6a94af54a5c40e5d87eb0ce0fc1e9513208a5cffe59d442292
+countsInfo	non-integer, tx2gene
+sourceURL	https://bioconductor.org/packages/3.22/data/experiment/src/contrib/airway_1.30.0.tar.gz
+airwayVersion	1.30.0
+biocVersion	3.22
+MD5sum	84a066da3b1ce2f3f1d0fc88ce57f29e
+date	2026-12-10
