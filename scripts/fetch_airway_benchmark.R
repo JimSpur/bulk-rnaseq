@@ -1,5 +1,5 @@
 # Download Script for Fetching the Airway Benchmark Data Source Tar Ball
-# Run this R session from the repo root. Script will download airway package v 1.30.0 tarball 
+# Run this R session from the repo root. Script will download airway package v 1.30.0 tarball
 # from Bioconductor v3.22 and check the MD5sum, then extract the gse.rda file to generate counts, coldata and metadata files for benchmarking.
 library(SummarizedExperiment)
 

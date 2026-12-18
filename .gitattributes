@@ -3,4 +3,3 @@ pixi.lock merge=binary linguist-language=YAML linguist-generated=true -diff
 
 # Whitespace check (CI): Markdown is exempt, as trailing spaces can be line breaks.
 *.md -whitespace
-

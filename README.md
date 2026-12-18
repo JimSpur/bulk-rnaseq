@@ -99,4 +99,4 @@ Clone the bulk-rnaseq repository then, from the repo root:
 ## License
 
 Distributed under the MIT license. See [LICENSE](LICENSE) for more information.
-`/benchmarks` and `vendor/` hold third party files under their own licenses, not MIT.
+`/benchmarks` holds third party files under their own licenses, not MIT.

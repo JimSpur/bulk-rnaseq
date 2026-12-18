@@ -11,10 +11,17 @@
 # same base as the final stage.
 FROM ghcr.io/prefix-dev/pixi:0.85.0-noble AS build
 
+# Pixi fetches the pinned r-base64url source to check pixi.lock, even on
+# linux-64, where it isn't built. Its image has no Git. Build stage only:
+# the final image gets just the installed environment.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY pixi.toml pixi.lock ./
-# The pinned r-base64url source (osx-arm64 only). linux-64 doesn't build it,
-# but pixi.lock records a hash of the folder, so --locked needs it present.
+# Build manifest for r-base64url (osx-arm64 only). The root pixi.toml points
+# to it, so --locked needs it present on linux-64 too.
 COPY vendor/ vendor/
 
 # Only the analysis environment (linux-64): R and its packages, no Nextflow
